@@ -2065,9 +2065,10 @@ def _tick_spawn_budget(
         result.memory_pressure = pressure
         _kb._log.warning(
             "kanban dispatch: system memory pressure is critical; "
-            "spawning no new workers this tick (deferred, not dropped)"
+            "limiting to at most 1 new worker this tick"
         )
-        return False, None
+        if spawn_budget is None or spawn_budget > 1:
+            spawn_budget = 1
     if pressure == "elevated":
         result.memory_pressure = pressure
         if spawn_budget is None or spawn_budget > 1:
